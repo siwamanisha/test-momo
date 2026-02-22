@@ -5,6 +5,7 @@ import App from "./App";
 import "./index.css";
 // import CartProvider from "./context/CartProvider";
 import { Auth0Provider } from "@auth0/auth0-react";
+import CartProvider from "./context/CartProvider";
 
 createRoot(document.getElementById("root")).render(
   <Auth0Provider
@@ -14,8 +15,10 @@ createRoot(document.getElementById("root")).render(
       redirect_uri: window.location.origin,
     }}
   >
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <CartProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </CartProvider>
   </Auth0Provider>,
 );

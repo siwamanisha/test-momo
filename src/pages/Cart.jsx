@@ -3,11 +3,22 @@ import { CartContext } from "../context/CartProvider";
 import { useNavigate } from "react-router-dom";
 
 const Cart = () => {
-  const { state, dispatch } = useContext(CartContext);
+  const cartContext = useContext(CartContext);
+
+  // ✅ Safety check
+  if (!cartContext) {
+    return (
+      <div className="text-center py-20 text-xl text-red-500">
+        CartContext not found. Make sure CartProvider wraps your app.
+      </div>
+    );
+  }
+
+  const { state, dispatch } = cartContext;
   const navigate = useNavigate();
 
   const totalPrice = state.cart.reduce(
-    (acc, item) => acc + item.caloriesPerServing * item.quantity,
+    (acc, item) => acc + (item.caloriesPerServing ?? 0) * (item.quantity ?? 1),
     0,
   );
 
@@ -35,7 +46,7 @@ const Cart = () => {
                       {item.name}
                     </h2>
                     <p className="text-gray-500 text-sm mt-1">
-                      Price: Rs {item.caloriesPerServing}
+                      Price: Rs {item.caloriesPerServing ?? 0}
                     </p>
 
                     {/* Quantity Controls */}
@@ -48,7 +59,7 @@ const Cart = () => {
                       >
                         -
                       </button>
-                      <span className="font-medium">{item.quantity}</span>
+                      <span className="font-medium">{item.quantity ?? 1}</span>
                       <button
                         className="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300"
                         onClick={() =>
