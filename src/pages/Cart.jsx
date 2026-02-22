@@ -11,57 +11,48 @@ const Cart = () => {
     0,
   );
 
-  const totalItems = state.cart.reduce((acc, item) => acc + item.quantity, 0);
-
   return (
-    <div className="p-6 max-w-7xl mx-auto">
+    <div className="p-4 sm:p-6 max-w-7xl mx-auto">
       {state.cart.length > 0 ? (
-        <div className="flex flex-col lg:flex-row gap-10">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-10">
           {/* LEFT SIDE - CART ITEMS */}
-          <div className="flex-1 space-y-6">
+          <div className="flex-1 space-y-4">
             {state.cart.map((item) => (
               <div
                 key={item.id}
-                className="flex justify-between items-center border p-4 rounded-xl shadow-sm bg-white"
+                className="flex flex-col sm:flex-row justify-between items-start sm:items-center border p-4 rounded-xl shadow-sm bg-white"
               >
                 {/* Product Info */}
-                <div className="flex gap-6 items-center">
+                <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center">
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="w-28 h-28 object-cover rounded-lg"
+                    className="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-lg"
                   />
 
-                  <div>
-                    <h2 className="text-lg font-semibold">{item.name}</h2>
-
-                    <p className="text-gray-500 text-sm">
-                      Price:Rs {item.caloriesPerServing}
+                  <div className="flex-1">
+                    <h2 className="text-base sm:text-lg font-semibold">
+                      {item.name}
+                    </h2>
+                    <p className="text-gray-500 text-sm mt-1">
+                      Price: Rs {item.caloriesPerServing}
                     </p>
 
                     {/* Quantity Controls */}
-                    <div className="flex items-center gap-4 mt-3">
+                    <div className="flex items-center gap-3 mt-2">
                       <button
                         className="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300"
                         onClick={() =>
-                          dispatch({
-                            type: "decrement",
-                            payload: item.id,
-                          })
+                          dispatch({ type: "decrement", payload: item.id })
                         }
                       >
                         -
                       </button>
-
                       <span className="font-medium">{item.quantity}</span>
-
                       <button
                         className="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300"
                         onClick={() =>
-                          dispatch({
-                            type: "increment",
-                            payload: item.id,
-                          })
+                          dispatch({ type: "increment", payload: item.id })
                         }
                       >
                         +
@@ -72,12 +63,9 @@ const Cart = () => {
 
                 {/* Remove Button */}
                 <button
-                  className="text-red-500 font-medium hover:text-red-700"
+                  className="text-red-500 font-medium hover:text-red-700 mt-3 sm:mt-0"
                   onClick={() =>
-                    dispatch({
-                      type: "remove-item",
-                      payload: item.id,
-                    })
+                    dispatch({ type: "remove-item", payload: item.id })
                   }
                 >
                   Remove
@@ -87,11 +75,11 @@ const Cart = () => {
           </div>
 
           {/* RIGHT SIDE - ORDER SUMMARY */}
-          <div className="w-full lg:w-80 border p-6 rounded-xl shadow-md bg-gray-50 h-fit">
-            <h2 className="text-xl font-bold mb-4">Order Summary</h2>
+          <div className="w-full lg:w-80 border p-4 sm:p-6 rounded-xl shadow-md bg-gray-50 flex-shrink-0">
+            <h2 className="text-lg sm:text-xl font-bold mb-4">Order Summary</h2>
 
             <div className="flex justify-between mb-2">
-              <span>Total Items :</span>
+              <span>Total Items:</span>
               <span>{state.cart.length}</span>
             </div>
 
@@ -101,17 +89,15 @@ const Cart = () => {
             </div>
 
             <button
-              className="w-full bg-orange-600 text-white py-2 rounded-lg transition"
-              onClick={() => {
-                navigate("/payment", { state: totalPrice });
-              }}
+              className="w-full bg-orange-600 text-white py-2 sm:py-3 rounded-lg text-sm sm:text-base transition hover:bg-orange-700"
+              onClick={() => navigate("/payment", { state: totalPrice })}
             >
               Proceed to Checkout
             </button>
           </div>
         </div>
       ) : (
-        <div className="text-center text-gray-600 text-lg">
+        <div className="text-center text-gray-600 text-lg mt-20">
           No Items in Cart
         </div>
       )}

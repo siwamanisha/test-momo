@@ -13,15 +13,17 @@ const Payment = () => {
   const signature = CryptoJS.enc.Base64.stringify(hash);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-100 to-green-300 px-4">
-      <div className="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-md">
-        <h2 className="text-2xl font-bold text-center text-green-600 mb-6">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-100 to-green-300 px-4 sm:px-6 md:px-8">
+      <div className="bg-white shadow-2xl rounded-2xl p-6 sm:p-8 w-full max-w-md">
+        <h2 className="text-xl sm:text-2xl font-bold text-center text-green-600 mb-6">
           Complete Your Payment
         </h2>
 
         <div className="bg-green-50 p-4 rounded-xl mb-6 text-center">
-          <p className="text-gray-600 text-sm">Total Amount</p>
-          <p className="text-3xl font-bold text-green-700">Rs. {totalAmount}</p>
+          <p className="text-gray-600 text-sm sm:text-base">Total Amount</p>
+          <p className="text-2xl sm:text-3xl font-bold text-green-700">
+            Rs. {totalAmount}
+          </p>
         </div>
 
         <form
@@ -61,13 +63,13 @@ const Payment = () => {
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold text-lg transition duration-300 shadow-md hover:shadow-lg"
+            className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold text-lg sm:text-base transition duration-300 shadow-md hover:shadow-lg"
           >
             Pay with eSewa
           </button>
         </form>
 
-        <p className="text-xs text-gray-500 text-center mt-4">
+        <p className="text-xs sm:text-sm text-gray-500 text-center mt-4">
           You will be redirected to eSewa secure payment page.
         </p>
       </div>
