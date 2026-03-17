@@ -2,8 +2,6 @@ import React from "react";
 import {
   FaFacebookF,
   FaLinkedinIn,
-  FaTwitter,
-  FaYoutube,
   FaInstagram,
   FaTiktok,
 } from "react-icons/fa";

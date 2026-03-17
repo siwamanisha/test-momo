@@ -8,7 +8,7 @@ const Hero = () => {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="min-h-screen flex flex-col md:flex-row items-center justify-center gap-12 px-6 md:px-20 relative">
+      <section className="min-h-screen flex flex-col md:flex-row items-center justify-center gap-5 px-5 md:px-10 relative">
         {/* Text Content */}
         <div className="flex flex-col gap-6 md:gap-12 items-start text-center md:text-left md:flex-1">
           <h3 className="text-gray-400 text-lg md:text-xl">Restaurant</h3>
@@ -49,8 +49,7 @@ const Hero = () => {
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      <section className="py-16 px-6 md:px-20">
+      <section className="py-10 px-6 md:px-10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12 md:gap-16">
           {/* Image */}
           <div className="flex-1 flex justify-center mb-8 md:mb-0">

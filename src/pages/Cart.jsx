@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 const Cart = () => {
   const cartContext = useContext(CartContext);
 
-  // ✅ Safety check
   if (!cartContext) {
     return (
       <div className="text-center py-20 text-xl text-red-500">

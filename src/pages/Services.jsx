@@ -10,7 +10,7 @@ const Services = () => {
         <div className="flex flex-col md:flex-row items-center gap-8">
           {/* Text Content */}
           <div className="flex-1 space-y-4">
-            <p className="font-allura text-2xl md:text-3xl text-[#0C6967]">
+            <p className="text-[56px] text-[#0C6967] font-allura">
               Our Services
             </p>
 

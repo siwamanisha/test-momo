@@ -17,6 +17,7 @@ const ProductDetails = () => {
   const handleAddToCart = () => {
     if (!dispatch) return;
     dispatch({ type: "add-item", payload: { ...recipe } });
+    alert("Added to cart successfully");
   };
 
   return (

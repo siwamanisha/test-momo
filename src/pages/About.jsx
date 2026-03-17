@@ -12,9 +12,7 @@ const About = () => {
         <div className="grid md:grid-cols-2 items-center gap-10">
           {/* Left Content */}
           <div>
-            <p className="text-[#0C6967] text-5xl font-[cursive] mb-4">
-              About Us
-            </p>
+            <p className="text-[56px] text-[#0C6967] font-allura">About Us</p>
 
             <p className="text-gray-500 tracking-widest text-sm mb-2">
               WE PRIDE OURSELF ON

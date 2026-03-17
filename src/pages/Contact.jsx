@@ -9,9 +9,7 @@ const Contact = () => {
       <section className="py-16 px-6 bg-gray-50 mt-[3px]">
         {/* Heading */}
         <div className="text-center mb-12">
-          <p className="text-[48px] font-[Allura] text-[#0C6967]">
-            Our Contact
-          </p>
+          <p className="text-[56px] text-[#0C6967] font-allura">Our Contact</p>
 
           <p className="text-[#6B788E] text-[16px] mt-2 uppercase">
             Get In Touch
