@@ -7,7 +7,7 @@ import {
   FaTimes,
 } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
-import momoLogo from "../assets/momo-logo.png";
+
 import { useAuth0 } from "@auth0/auth0-react";
 
 const Navbar = () => {
@@ -20,7 +20,7 @@ const Navbar = () => {
         {/* Logo */}
         <div className="flex items-center gap-2">
           <img
-            src={momoLogo}
+            src="/momo-logo.png"
             alt="Momos Logo"
             className="h-12 w-auto object-contain"
           />

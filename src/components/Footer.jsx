@@ -15,11 +15,7 @@ const Footer = () => {
           {/* Logo + Description */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <img
-                src="/src/assets/momo-logo.png"
-                alt="Momos Logo"
-                className="w-8 h-8"
-              />
+              <img src="/momo-logo.png" alt="Momos Logo" className="w-8 h-8" />
               <h2 className="text-xl font-semibold text-teal-700">momos</h2>
             </div>
             <p className="text-sm leading-relaxed text-gray-500">
